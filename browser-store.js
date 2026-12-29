@@ -218,8 +218,8 @@
     const out=clone(base);
     if(own(patch,'lead_layout')){if(!['list','cards','community'].includes(patch.lead_layout))fail('线索展示方式不正确');out.lead_layout=patch.lead_layout;}
     if(own(patch,'lead_filters')){
-      const input=patch.lead_filters,filters={},enums={filter:['candidate','target','pending','saved','all','rejected'],sort:['recent','price-asc','price-desc','updated','published','complete'],kind:['','search_index','direct_listing'],progress:['',...LEAD_PROGRESS],verification:['','personal']};
-      const strings=['q','filter','region','platform','kind','sort','progress','tag','bathrooms','elevator','parking','moveIn','freshness','verification'],numbers=['priceMin','priceMax','areaMin','areaMax'];
+      const input=patch.lead_filters,filters={},enums={filter:['candidate','target','pending','saved','all','rejected'],sort:['priority','recent','price-asc','price-desc','updated','published','complete'],priority:['','only'],kind:['','search_index','direct_listing'],progress:['',...LEAD_PROGRESS],verification:['','personal']};
+      const strings=['q','filter','region','platform','kind','sort','priority','progress','tag','bathrooms','elevator','parking','moveIn','freshness','verification'],numbers=['priceMin','priceMax','areaMin','areaMax'];
       if(!object(input)||Object.keys(input).some(k=>![...strings,...numbers].includes(k)))fail('常用筛选包含不支持的条件');
       for(const [key,value] of Object.entries(input)){
         if(typeof value!=='string'||value.length>(key==='q'?200:key==='platform'?253:100))fail('筛选条件须为长度适当的文本');
@@ -260,7 +260,8 @@
     if(price===null)pending.unshift('实际报价待补充');
     const budget_band=compare===null?'价格未知':compare<=cfg.budget_yuan?'目标预算内':compare<=cfg.stretch_yuan?'弹性观察':'高于观察线';
     const questions=[...new Set([...failures,...lead.uncertainties,...pending,'请确认这是同一套住宅、目前仍可出售，当前业主报价及全部费用分别是多少？','请提供近期全屋视频、卫生间和厨房实拍；确认产权、抵押查封与银行可贷额度。'])];
-    return {failures,pending,budget_band,budget_basis:cfg.budget_basis,estimated_purchase_total_yuan:total,budget_compare_yuan:compare,next_checks:questions,status:failures.length?'广告信息不符':'待核实线索'};
+    const priority=cfg.priority_communities.some(name=>names(name)&&names(lead.community).includes(names(name)));
+    return {failures,pending,budget_band,budget_basis:cfg.budget_basis,estimated_purchase_total_yuan:total,budget_compare_yuan:compare,next_checks:questions,priority,status:failures.length?'广告信息不符':'待核实线索'};
   }
   function leads(d){return d.leads.map(entry=>({...clone(entry.data),in_latest_feed:entry.in_latest_feed,conflict:entry.conflicts.length>0,history_count:entry.history.length,followup:leadFollowup(d.lead_user[entry.lead_id]),assessment:leadAssessment(entry.data,d.settings)})).sort((a,b)=>Number(a.assessment.failures.length>0)-Number(b.assessment.failures.length>0)||Number(b.followup.saved)-Number(a.followup.saved)||Number(a.price_wan===null)-Number(b.price_wan===null)||Date.parse(b.retrieved_at)-Date.parse(a.retrieved_at));}
   function leadDetail(d,id){const item=leads(d).find(x=>x.lead_id===id),entry=d.leads.find(x=>x.lead_id===id);if(!item)fail('公开线索不存在');return {...item,history:clone(entry.history),conflicts:clone(entry.conflicts)};}
