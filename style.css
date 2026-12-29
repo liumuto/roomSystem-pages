@@ -137,6 +137,13 @@ main { margin-left: 208px; padding: 24px 32px 28px; }
 .filter-chips:empty { display: none; }
 .filter-chips button, .filter-chips .filter-chip { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 10px; border: 1px solid #cbdacd; border-radius: 6px; background: #f1f6f0; color: #3f654d; font-size: 12px; line-height: 1.5; }
 
+/* Loading is visible before the first data read; failures expose an explicit retry. */
+.lead-loading { grid-column: 1/-1; display: flex; align-items: center; gap: 16px; min-height: 150px; padding: 28px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.lead-loading strong { display: block; font-size: 16px; font-weight: 600; }
+.lead-loading p { margin-top: 6px; color: var(--muted); font-size: 13px; }
+.loading-mark { width: 28px; height: 28px; flex: 0 0 auto; border: 3px solid var(--green-soft); border-top-color: var(--green); border-radius: 50%; }
+.load-error p { max-width: 620px; margin: 0 auto 16px; overflow-wrap: anywhere; }
+
 /* The same facts and actions are carried across list, card and community layouts. */
 .lead-cards.layout-list, .lead-cards.layout-community, .followup-list { display: grid; grid-template-columns: 1fr; gap: 0; }
 .lead-cards.layout-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
@@ -212,9 +219,6 @@ main { margin-left: 208px; padding: 24px 32px 28px; }
 .followup-summary { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 10px 0 18px; font-size: 14px; color: var(--muted); }
 .followup-summary button { display: flex; gap: 8px; align-items: baseline; padding: 8px 0; min-height: 44px; }
 .followup-summary strong { color: var(--ink); font-size: 22px; font-variant-numeric: tabular-nums; }
-.followup-action { grid-column: 1/-1; padding-bottom: 10px; border-bottom: 1px solid var(--line); display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; }
-.followup-action strong { font-size: 14px; color: var(--green); }
-.followup-action.is-overdue strong { color: var(--red); }
 .tool-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
 .tool-grid>button { text-align: left; min-height: 132px; border: 1px solid var(--line); background: white; padding: 24px; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
 .tool-grid>button:hover { border-color: #b4cbbb; background: #fcfdfb; }
@@ -232,8 +236,8 @@ main { margin-left: 208px; padding: 24px 32px 28px; }
 .section-heading p, .panel>p, .guide-body, .notice { font-size: 14px; }
 .section-heading h2 { font-size: 20px; }
 .panel { padding: 24px; }
-.form-grid label { font-size: 13px; color: var(--muted); }
-.form-grid input:not([type=checkbox]), .form-grid select, .form-grid textarea { min-height: 44px; font-size: 14px; }
+.form-grid label { min-width: 0; font-size: 13px; color: var(--muted); }
+.form-grid input:not([type=checkbox]), .form-grid select, .form-grid textarea { min-width: 0; min-height: 44px; font-size: 14px; }
 .platform-health-card>p, .channel-card>p { font-size: 14px; }
 .platform-health-card .hint, .channel-card .hint, .channel-card details { font-size: 12px; }
 .channel-link, .platform-health-card>.text-btn { min-height: 44px; font-size: 14px; }
@@ -357,7 +361,7 @@ footer { font-size: 12px; color: var(--muted); margin-top: 28px; }
   #lead-filter-toggle::after { margin-left: 5px; }
   .results-line { gap: 6px; }
   #lead-result-count { font-size: 11px; letter-spacing: -.2px; }
-  .sort-control select { font-size: 14px; width: 112px; min-height: 44px; padding: 6px; }
+  .sort-control select { font-size: 16px; width: 112px; min-height: 44px; padding: 6px; }
   .layout-switch { padding: 0; border: 0; background: none; }
   .layout-switch button { min-width: 40px; min-height: 44px; padding: 6px; font-size: 12px; }
   .layout-switch button[aria-pressed=true] { background: var(--green-soft); box-shadow: none; }
